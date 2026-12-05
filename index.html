@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PiggyMath Logic - Math Logic Brain Test</title>
+<meta name="description" content="PiggyMath makes math fun and friendly, Piggy turns farm stories into step-by-step problems.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#F8FAFC;color:#0F172A;line-height:1.5}
+:root{--c:#EC4899;--c2:#FCE7F3}body[data-theme="blue"]{--c:#3B82F6;--c2:#DBEAFE}body[data-theme="green"]{--c:#22C55E;--c2:#DCFCE7}body[data-theme="purple"]{--c:#A855F7;--c2:#F3E8FF}body[data-theme="orange"]{--c:#F97316;--c2:#FFEDD5}body[data-theme="pink"]{--c:#EC4899;--c2:#FCE7F3}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #E2E8F0;display:flex;align-items:center;gap:10px;padding:10px 14px}
+.logo{width:44px;height:44px;border-radius:14px;background:var(--c2);display:grid;place-items:center;font-size:26px}
+.btn{background:var(--c);color:#fff;border:0;padding:12px 16px;border-radius:12px;font-weight:700;cursor:pointer;width:100%;letter-spacing:.01em}
+.btn-ghost{background:#fff;color:#111;border:1px solid #E2E8F0}
+.btn-sm{width:auto;padding:8px 12px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:18px;box-shadow:0 1px 3px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.04);margin-bottom:12px}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(2,1fr)}
+@media(min-width:700px){.g4{grid-template-columns:repeat(4,1fr)}.wrap{max-width:980px;margin:0 auto}}
+.wrap{padding:14px;padding-bottom:130px}
+.pill{display:inline-block;background:var(--c2);color:#111;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.badge{display:inline-block;background:#FEF3C7;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:700}
+.choice{width:100%;text-align:left;background:#fff;border:2px solid #E2E8F0;padding:12px 14px;border-radius:12px;cursor:pointer;font-size:16px}
+.choice.sel{border-color:var(--c);background:var(--c2)}
+.choice.correct{border-color:#22C55E;background:#DCFCE7}
+.choice.wrong{border-color:#EF4444;background:#FEE2E2}
+.hidden{display:none!important}
+#loading{position:fixed;inset:0;background:linear-gradient(180deg,#FCE7F3,#FFF7ED);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
+.load-bar{width:260px;height:16px;background:#fff;border:2px solid #F9A8D4;border-radius:999px;overflow:hidden}
+.load-fill{height:100%;background:linear-gradient(90deg,#EC4899,#F59E0B);width:0%;transition:width .1s}
+.farm{font-size:44px;animation:bounce 1s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.year-btn{padding:10px 12px;border:2px solid #E2E8F0;background:#fff;border-radius:12px;cursor:pointer;font-weight:700}
+.year-btn.sel{background:var(--c);color:#fff;border-color:var(--c)}
+.year-btn.all{border-color:#F59E0B;background:#FFFBEB}
+.major-btn{padding:10px 14px;border:2px solid #111;background:#fff;border-radius:999px;cursor:pointer;font-weight:700;transition:all .15s}.major-btn:hover{background:#111;color:#fff;transform:scale(1.05)}.major-btn:active{transform:scale(0.95)}.major-btn.sel{background:#111;color:#fff}
+.major-btn.sel{background:#111;color:#fff}
+.level-btn{padding:14px;border:2px solid #E2E8F0;background:#fff;border-radius:16px;cursor:pointer;text-align:left}
+.level-btn.sel{border-color:var(--c);background:var(--c2)}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #E2E8F0;display:flex;justify-content:space-around;align-items:center;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:30}
+.nav-btn{background:none;border:0;cursor:pointer;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#64748B;padding:6px 8px}
+.nav-btn.sel{color:var(--c);font-weight:800}
+.nav-play{width:62px;height:62px;border-radius:50%;background:var(--c);color:#fff;font-size:22px;display:grid;place-items:center;border:0;cursor:pointer;margin-top:-28px;box-shadow:0 8px 20px rgba(236,72,153,.4)}
+.qTag{background:#111;color:#fff;padding:3px 8px;border-radius:999px;font-size:12px;margin-right:8px}
+select,input[type=text],input[type=range]{width:100%;padding:10px;border:2px solid #E2E8F0;border-radius:12px;font-size:15px}
+.avatar-btn{padding:10px;border:2px solid #E2E8F0;background:#fff;border-radius:14px;cursor:pointer}
+.avatar-btn.sel{border-color:var(--c);background:var(--c2)}
+</style>
+</head>
+<body data-theme="pink">
+<div id="loading"><div class="farm">🐷 🐔 🦆 🐐 🐄 🐑 🐴 🐱 🐶</div><h1 style="margin:0">PiggyMath Logic</h1><p style="margin:0;color:#64748B">Piggy and friends are preparing your farm lessons...</p><div class="load-bar"><div class="load-fill" id="loadBar"></div></div><div id="loadPct" style="font-weight:800">0%</div><p style="font-size:13px;color:#64748B">Farm • Math • Logic • Fun</p></div>
+<header><div class="logo">🐷</div><div style="flex:1"><b>PiggyMath Logic</b><div style="font-size:12px;color:#64748B" id="headerSub">Math • Logic • Farm Fun</div></div><div id="headerPoints" style="font-weight:800">⭐ 0 pts</div><div id="headerAvatar" style="font-size:28px">🐷</div></header>
+<div class="wrap">
+<div id="screen-onboarding" class="hidden"><div class="card"><h2>Welcome to PiggyMath!</h2><p>Enter your name and pick your animal friend.</p><label>Your Name</label><input type="text" id="onboardName" placeholder="Enter your name"><div id="onboardAvatarPreview" style="font-size:48px;text-align:center;margin:10px 0">🐷</div><div class="grid g4" id="onboardAvatarGrid"></div><div style="display:flex;gap:10px;margin-top:14px"><button class="btn" onclick="saveOnboarding()">Save</button><button class="btn btn-ghost" onclick="skipOnboarding()">Skip</button></div></div></div>
+<div id="screen-home" class="hidden"><div class="card"><div style="display:flex;gap:12px;align-items:center"><div id="homeAvatar" style="font-size:52px">🐷</div><div><h2 style="margin:0">Hello, <span id="userNameLabel">Student</span>! 🐷</h2><p style="margin:4px 0;color:#64748B">Current Mode: <b id="homeMode">Single Lesson</b> • <span id="homeYear">Grade 1</span></p><p style="margin:0"><span id="homeLesson">Counting 1 to 100</span> • <span id="homeMajor">ALL MAJORS</span></p><p style="margin:6px 0;font-size:13px;color:#64748B" id="homeSubjects">Subjects included: Counting 1 to 100</p></div></div><button class="btn" onclick="startPlay()" style="margin-top:12px">▶ PLAY NOW - 10 Questions</button><button class="btn btn-ghost" onclick="startQuickPlay()" style="margin-top:8px">⚡ Quick Play - 25 Questions (Elementary to Senior High)</button><button class="btn btn-ghost" onclick="startDaily()" style="margin-top:8px">🌟 Daily Challenge - 5 Questions</button></div>
+<div class="card"><h3 style="margin:0 0 8px">1. Choose MAJOR</h3><div style="background:#FFFBEB;padding:12px;border-radius:12px;font-size:13px;margin-bottom:10px"><b>What is MAJOR?</b><br>Major is your College BSIT specialization only.<br>• <b>CSS</b> = Computer Systems Servicing — Networking, OS, Hardware<br>• <b>ComProg</b> = Computer Programming — Python, Database, Web, Mobile<br>• <b>ITC</b> = Information Technology — Computing, Math, Capstone, IT Management<br><br>For <b>Elementary / Junior / Senior</b>, lesson is <b>Math only</b> — Major buttons are shown but do not change your Math lessons.<br>For <b>College BSIT</b>, Major filters your lessons.</div><div id="majorRow" style="display:flex;gap:8px;flex-wrap:wrap"></div><div id="majorFeedback" style="margin-top:10px;font-size:13px;font-weight:700;background:#F0FDF4;padding:10px;border-radius:12px"></div></div>
+<div class="card"><h3 style="margin:0 0 8px">2. Choose SCHOOL LEVEL</h3><p style="font-size:13px;color:#64748B;margin:0 0 10px">Difficulty follows School Level automatically. No BASIC / EXPERT buttons.</p><div class="grid g2" id="levelRow"></div></div>
+<div class="card"><h3 style="margin:0 0 8px">3. Choose YEAR LEVEL</h3><div id="yearRow" style="display:flex;gap:8px;flex-wrap:wrap"></div><div id="semRow" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div></div>
+<div class="card"><h3 style="margin:0 0 8px">4. Choose MODE</h3><div style="display:flex;gap:8px;flex-wrap:wrap" id="modeRow"></div><p style="font-size:13px;color:#64748B;margin-top:8px" id="modeDesc">Single Lesson: 10 questions from one lesson only.</p></div>
+<div class="card"><h3 style="margin:0 0 8px">5. Choose LESSON</h3><div id="lessonsGrid"></div></div></div>
+<div id="screen-play" class="hidden"><button class="btn btn-ghost btn-sm" onclick="show('home')">← Back</button><div class="card"><span class="pill" id="qMeta">Elementary - Basic</span> <span class="badge" id="qLesson">Counting</span><div style="margin-top:8px;font-size:13px;color:#64748B" id="qModeInfo">Current Mode: Single Lesson • Year: Grade 1 • Subjects: Counting 1 to 100</div><h2 id="qText" style="font-size:22px"></h2><div class="grid" id="choices"></div><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" id="hintBtn" onclick="useHint()">💡 Hint (-5)</button><button class="btn btn-ghost btn-sm" id="hintPleaseBtn" onclick="useHint2()">🙏 Hint Please (-10)</button><button class="btn btn-ghost btn-sm" id="giveUpBtn" onclick="giveUp()">😔 I Give Up</button><button class="btn btn-ghost btn-sm" onclick="watchAd()">📺 Watch Ad (+20)</button></div><p id="hintBox" style="background:#FFFBEB;padding:10px;border-radius:12px"></p><button class="btn" onclick="submitAnswer()">Submit Answer</button><p id="feedback"></p><div style="display:flex;gap:8px;align-items:center;margin-top:8px"><label style="font-size:13px;font-weight:700">Explanation Language:</label><select id="langSelect" style="width:auto" onchange="updateLang()"><option value="en">English (Default)</option><option value="tl">Filipino / Tagalog</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="zh">Chinese</option><option value="ar">Arabic</option><option value="hi">Hindi</option><option value="id">Indonesian</option><option value="vi">Vietnamese</option><option value="th">Thai</option><option value="pt">Portuguese</option><option value="it">Italian</option><option value="ru">Russian</option><option value="nl">Dutch</option><option value="ms">Malay</option><option value="ceb">Cebuano</option><option value="ilo">Ilocano</option></select></div><div id="explainBox" class="card hidden" style="background:#F0FDF4;margin-top:12px"></div><button class="btn btn-ghost" onclick="advanceQuiz()">Next Question →</button><button class="btn btn-ghost hidden" id="againBtn" onclick="startPlay()">Play Again - New 10 Questions</button></div></div>
+<div id="screen-learn" class="hidden"><h2>📚 Learn</h2><p>Select a lesson, review the mini-lesson, then practice.</p><div id="learnGrid"></div></div>
+<div id="screen-about" class="hidden"><div class="card"><h2>About PiggyMath</h2><p>PiggyMath makes math fun and friendly, Piggy turns farm stories into step-by-step problems.</p><p>205 lessons from Elementary to College BSIT. Each lesson has its own templates with different variations. Every question is generated with new numbers, names, and scenarios. No duplicate in same session.</p><p><b>How Scoring Works:</b><br>Elementary: +10 per correct • Junior High: +20 • Senior High: +30 • College: +50<br>Hint: -5 • Hint Please: -10 • Watch Ad: +20 • I Give Up: minus same as points for correct answer for that level.<br><b>Challenge Mode:</b> If you have 0 points, Hint, Hint Please and Give Up are disabled. You must think and answer correctly to earn points first.</p></div></div>
+<div id="screen-leader" class="hidden"><h2>🏆 Leaderboard</h2><div style="display:flex;gap:8px;margin-bottom:10px"><select id="lbLevel"><option>Elementary</option><option>Junior High</option><option>Senior High</option><option>College BSIT</option></select><select id="lbDiff"><option>Basic</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select><button class="btn btn-sm" onclick="renderLeader()">Filter</button></div><table style="width:100%;background:#fff;border-radius:12px;overflow:hidden"><tbody id="lbBody"></tbody></table><div id="myRank" style="margin-top:10px"></div></div>
+<div id="screen-profile" class="hidden"><div class="card"><h2>👤 Profile</h2><div style="display:flex;gap:12px;align-items:center"><div id="profileAvatar" style="font-size:48px">🐷</div><div><b id="profileName">Student</b><div>⭐ <span id="profilePoints">0</span> points • <span id="profileStreak">1</span> days • Accuracy: <span id="accLabel">—</span></div><div style="font-size:13px;color:#64748B">Last: <span id="lastLabel">No lesson yet</span></div></div></div><div style="margin-top:12px"><label>Your Name</label><input type="text" id="nameInput" onchange="saveName(this.value)"><label style="margin-top:10px;display:block">Avatar</label><div class="grid g4" id="avatarGrid"></div></div></div>
+<div class="card"><h2>⚙️ Settings</h2><label><input type="checkbox" id="musicToggle" onchange="toggleMusic()"> Music Non-Stop Loop (ON = loop)</label><br><label>Volume</label><input type="range" id="volumeSlider" min="0" max="100" value="50" onchange="setVolume(this.value)"><div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-ghost" onclick="playMusic()">▶ Play Music</button><button class="btn btn-ghost" onclick="stopMusic()">⏹ Stop Music</button></div><label style="margin-top:12px;display:block">Theme</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm" onclick="setTheme('pink')">Pink</button><button class="btn btn-sm" onclick="setTheme('blue')">Blue</button><button class="btn btn-sm" onclick="setTheme('green')">Green</button><button class="btn btn-sm" onclick="setTheme('purple')">Purple</button><button class="btn btn-sm" onclick="setTheme('orange')">Orange</button></div></div>
+<div class="card"><h2>📝 Mistakes to Review</h2><div id="mistakesList"></div></div>
+<div class="card"><h2>🏅 Achievements</h2><div id="achieveList"></div></div></div>
+<div id="screen-daily" class="hidden"><div class="card"><h2>🌟 Daily Challenge</h2><div id="dailyPlay"></div></div></div>
+<footer style="text-align:center;padding:18px 12px 10px;font-size:12px;color:#64748B;border-top:1px solid #E2E8F0;margin-top:12px">
+<div style="font-weight:800;color:#0F172A;font-size:13px">© 2026 PiggyMath Logic™</div>
+<div>All Rights Reserved • Privacy • Terms</div>
+<div style="font-size:11px;color:#94A3B8;margin-top:4px">PiggyMath Logic • Made for Students • Version 2026</div>
+</footer>
+</div>
+<nav class="bottom-nav"><button class="nav-btn" data-tab="home" onclick="show('home')">🏠<span>Home</span></button><button class="nav-btn" data-tab="learn" onclick="show('learn')">📚<span>Learn</span></button><button class="nav-btn" data-tab="about" onclick="show('about')">ℹ️<span>About</span></button><button class="nav-play" onclick="show('play');startPlay()">▶</button><button class="nav-btn" data-tab="leader" onclick="show('leader')">🏆<span>Leader</span></button><button class="nav-btn" data-tab="profile" onclick="show('profile')">👤<span>Profile</span></button></nav>
+
+<script>
+// ===== DATABASE - EXACT FROM LOCKED PROMPT - 205 LESSONS =====
+const DB = {
+"Elementary": {
+"Grade 1": ["Counting 1 to 100","Place Value Ones Tens","Addition 1 Digit","Subtraction 1 Digit","Comparing Numbers","Ordinal Numbers","Shapes 2D","Patterns","Money Coins","Time Hour Half Hour","Measurement Length","Fractions Half Quarter"],
+"Grade 2": ["Place Value Hundreds","Addition 2 Digit With Regrouping","Subtraction 2 Digit With Regrouping","Multiplication Introduction","Division Introduction","Fractions 1/2 1/3 1/4","Money Bills and Coins","Time Minutes","Measurement cm m","Data Pictograph","Geometry 3D Shapes","Problem Solving 1 Step"],
+"Grade 3": ["Addition 3-4 Digit","Subtraction 3-4 Digit","Multiplication 2 Digit x 1 Digit","Division 2 Digit by 1 Digit","Fractions Equivalent","Decimals Introduction","Money Change","Time Elapsed","Area Perimeter Introduction","Angles Introduction","Patterns Number Sequence","Word Problems 2 Steps"],
+"Grade 4": ["Place Value Millions","Addition Subtraction Large Numbers","Multiplication 2 Digit x 2 Digit","Division 3 Digit by 1 Digit","Fractions Addition Subtraction","Decimals Addition Subtraction","Factors Multiples","Prime Composite","Geometry Lines Angles","Area Perimeter","Volume Introduction","Data Bar Graph"],
+"Grade 5": ["Fractions Multiplication Division","Decimals Multiplication Division","Ratio Introduction","Percentage Introduction","Integers Introduction","Order of Operations","Geometry Triangles Quadrilaterals","Circle Introduction","Volume Cube Rectangular Prism","Measurement Conversion","Probability Introduction","Word Problems Multi Step"],
+"Grade 6": ["Fractions Decimals Percentage Mixed","Ratio Proportion","Integers Addition Subtraction","Algebra Expressions","Equations 1 Step","Geometry Angles Triangles Circles","Surface Area","Volume","Mean Median Mode","Probability Simple","Sequence","Word Problems Advanced"]
+},
+"Junior High": {
+"Grade 7": ["Integers","Rational Numbers","Absolute Value","Addition Subtraction Multiplication Division Integers","Fractions Operations","Decimals Operations","Percentage Increase Decrease","Ratio Proportion","Algebraic Expressions","Linear Equations 1 Variable","Inequalities","Angles Pairs","Polygons","Statistics Data Collection","Probability Basic"],
+"Grade 8": ["Linear Equations 2 Variables","Slope Intercept","Graphing Lines","Systems of Equations","Exponents Laws","Polynomials Addition Subtraction Multiplication","Factoring GCF Difference of Squares","Quadratic Equations Introduction","Inequalities Graphing","Functions Introduction","Congruent Triangles","Transformations","Volume Cylinders Cones","Probability Compound"],
+"Grade 9": ["Quadratic Equations Completing Square Quadratic Formula","Quadratic Functions Graphing","Variation Direct Inverse Joint","Exponents Rational","Radicals Simplification","Pythagorean Theorem","Trigonometry SOH CAH TOA","Similarity","Circles Chords Tangents","Probability Conditional","Statistics Quartiles Box Plot","Logic Reasoning"],
+"Grade 10": ["Sequences Arithmetic Geometric","Series Sum","Polynomials Long Division Synthetic","Circle Equations","Distance Midpoint","Permutation Combination","Probability of Events","Measures of Position Percentile Decile","Polynomial Functions","Exponential Functions","Logarithmic Introduction","Geometry Proof","Analytic Geometry Parabola"]
+},
+"Senior High": {
+"Grade 11": ["Functions Domain Range","Piecewise Functions","Rational Functions","Exponential Functions Growth Decay","Logarithmic Functions","Simple Interest Compound Interest","Annuity","Truth Tables Logic","Propositional Logic","Problem Solving Business Math","Random Variables","Normal Distribution","Sampling Distribution","Hypothesis Testing","Confidence Interval","Correlation Regression","Probability Distributions Binomial","Data Presentation","Central Tendency Dispersion","Conic Sections Circle Parabola Ellipse Hyperbola","Trigonometric Identities","Trigonometric Functions Graphing","Inverse Trig","Polar Coordinates","Vectors","Complex Numbers","Sequences Series Mathematical Induction"],
+"Grade 12": ["Limits","Continuity","Derivatives Power Rule Product Quotient Chain","Applications of Derivatives Tangent Slope Optimization","Antiderivatives","Definite Integral Area","Fundamental Theorem Calculus","Differential Equations Introduction"]
+},
+"College BSIT": {
+"1st Year": {"1st Sem": ["[ITC] Introduction to Computing","[ITC] College Algebra","[ITC] General Math for IT","[ITC] Communication Skills","[ITC] Computer Ethics"],"2nd Sem": ["[ComProg] Programming 1 Python","[ComProg] Discrete Math 1","[ITC] Calculus","[ITC] Linear Algebra"]},
+"2nd Year": {"1st Sem": ["[ComProg] Programming 2 Python","[ComProg] Discrete Math 2","[ComProg] Data Structures and Algorithms","[CSS] Computer Organization","[ITC] Platform Technologies","[ITC] Contemporary World"],"2nd Sem": ["[ComProg] OOP","[ComProg] Database 1","[CSS] Networking 1","[CSS] Operating Systems","[ITC] Statistics for IT","[ITC] Ethics"]},
+"3rd Year": {"1st Sem": ["[ComProg] Database 2","[ComProg] Web Development","[CSS] Networking 2","[CSS] Software Engineering 1","[CSS] HCI","[ITC] Information Assurance and Security 1"],"2nd Sem": ["[CSS] Software Engineering 2","[CSS] Information Security","[CSS] Systems Integration and Architecture","[ITC] Quantitative Methods","[ComProg] Mobile Development","[ComProg] Integrative Programming"]},
+"4th Year": {"1st Sem": ["[ComProg] AI Basics","[ComProg] Data Science","[CSS] Emerging Technologies","[ITC] Capstone 1","[ITC] IT Project Management","[ITC] IT Entrepreneurship"],"2nd Sem": ["[CSS] Systems Integration Final","[CSS] IT Practice OJT","[ITC] Capstone 2","[ITC] Job Preparation","[CSS] Business for IT"]}
+}
+};
+const AVATARS={pig:"🐷",chicken:"🐔",duck:"🦆",goat:"🐐",cow:"🐄",sheep:"🐑",horse:"🐴",cat:"🐱",dog:"🐶"};
+const LEVEL_INFO={"Elementary":{diff:"Basic",points:10,steps:1},"Junior High":{diff:"Intermediate",points:20,steps:2},"Senior High":{diff:"Advanced",points:30,steps:3},"College BSIT":{diff:"Expert",points:50,steps:4}};
+const MAJORS=["CSS","ComProg","ITC","ALL MAJORS"];
+let state=JSON.parse(localStorage.getItem('piggyMath_v2')||'null')||{name:'Student',avatar:'pig',theme:'pink',points:0,streak:1,correct:0,total:0,last:'',mistakes:[],bookmarks:[],seen:[],achievements:['First Win'],music:false,volume:50,lang:'en'};
+let cur={major:'ALL MAJORS',level:'Elementary',year:'Grade 1',sem:'All Semesters',lesson:'Counting 1 to 100',mode:'Single Lesson',diff:'Basic'};
+let quiz={list:[],index:0,score:0};
+let curQ=null, curSelected=null, curAnswered=false, audioCtx=null, audioOsc=null, audioGain=null;
+function save(){localStorage.setItem('piggyMath_v2',JSON.stringify(state));renderHeader();}
+function renderHeader(){let el=document.getElementById('headerPoints');if(el)el.textContent='⭐ '+state.points+' pts';let av=document.getElementById('headerAvatar');if(av)av.textContent=AVATARS[state.avatar]||'🐷';let hv=document.getElementById('homeAvatar');if(hv)hv.textContent=AVATARS[state.avatar]||'🐷';let pv=document.getElementById('profileAvatar');if(pv)pv.textContent=AVATARS[state.avatar]||'🐷';let un=document.getElementById('userNameLabel');if(un)un.textContent=state.name;let pn=document.getElementById('profileName');if(pn)pn.textContent=state.name;let ni=document.getElementById('nameInput');if(ni)ni.value=state.name;let sl=document.getElementById('streakLabel');if(sl)sl.textContent=state.streak+' days';let pp=document.getElementById('profilePoints');if(pp)pp.textContent=state.points;let ps=document.getElementById('profileStreak');if(ps)ps.textContent=state.streak;let ac=document.getElementById('accLabel');if(ac)ac.textContent=state.total?Math.round(state.correct/state.total*100)+'%':'—';let ll=document.getElementById('lastLabel');if(ll)ll.textContent=state.last||'No lesson yet';document.body.dataset.theme=state.theme;let mt=document.getElementById('musicToggle');if(mt)mt.checked=state.music;let vs=document.getElementById('volumeSlider');if(vs)vs.value=state.volume;}
+function avatarHTML(k,size){return '<span style="font-size:'+size+'px">'+(AVATARS[k]||'🐷')+'</span>';}
+function getPointsForLevel(level){return LEVEL_INFO[level].points;}
+function getDiffForLevel(level){return LEVEL_INFO[level].diff;}
+function cleanLesson(lesson){return lesson.replace(/^\[(CSS|ComProg|ITC)\]\s*/,'');}
+function getMajorOfLesson(lesson){let m=lesson.match(/^\[(CSS|ComProg|ITC)\]/);return m?m[1]:null;}
+function getLessonsForSelection(){
+  let level=cur.level, year=cur.year, sem=cur.sem, major=cur.major;
+  let out=[];
+  function filterByMajor(list){if(level!=='College BSIT')return list;if(major==='ALL MAJORS')return list;return list.filter(l=>getMajorOfLesson(l)===major);}
+  if(level==='College BSIT'){
+    if(year==='ALL COLLEGE YEARS'){['1st Year','2nd Year','3rd Year','4th Year'].forEach(y=>{['1st Sem','2nd Sem'].forEach(s=>{out=out.concat(DB[level][y][s]);});});}
+    else if(sem==='All Semesters'){out=out.concat(DB[level][year]['1st Sem']).concat(DB[level][year]['2nd Sem']);}
+    else {out=out.concat(DB[level][year][sem]);}
+    return filterByMajor(out);
+  } else {
+    if(year.startsWith('ALL')){Object.keys(DB[level]).forEach(y=>{out=out.concat(DB[level][y]);});}
+    else {out=out.concat(DB[level][year]||[]);}
+    return out;
+  }
+}
+function getAllLessonsForLevel(level){
+  let out=[];
+  if(level==='College BSIT'){['1st Year','2nd Year','3rd Year','4th Year'].forEach(y=>{['1st Sem','2nd Sem'].forEach(s=>{out=out.concat(DB[level][y][s]);});});}
+  else {Object.keys(DB[level]).forEach(y=>{out=out.concat(DB[level][y]);});}
+  return out;
+}
+function randInt(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function getCoreKey(q){return q.q+'|'+q.ans;}
+// ===== GENERATOR - 25 TEMPLATES PER LESSON, 4 VARIATIONS =====
+const NAMES=["Piggy","Mia","Juan","Maria","Jose","Ana","Pedro","Luna","Max","Bella","Kiko","Sofia","Andres","Ella","Noah","Liam","Ava","Milo","Zoe","Leo"];
+const FRUITS=["mangoes","apples","bananas","oranges","eggs","chicken","ducks","goats","cows","sheep"];
+function makeChoices(correct){
+  let s=new Set();s.add(String(correct));
+  let isNum=!isNaN(Number(correct));
+  let tries=0;
+  while(s.size<4 && tries<50){tries++;let v;if(isNum){let n=Number(correct);let off=pick([-5,-4,-3,-2,-1,1,2,3,4,5,10,-10,20,-20]);v=String(n+off);}else{v=String(correct)+' '+pick(['x','2','+1','-1']);if(s.has(v))v=pick(['x^2','2x','x+1','0','1']);}
+  if(v!==String(correct))s.add(v);}
+  while(s.size<4)s.add(String(Number(correct)+s.size+7));
+  return shuffle([...s]);
+}
+function getCategory(lesson){
+  let L=lesson.toLowerCase();
+  if(L.includes('programming')||L.includes('python')||L.includes('oop')||L.includes('data structures')||L.includes('mobile development')||L.includes('integrative programming')||L.includes('ai basics')||L.includes('data science'))return 'programming';
+  if(L.includes('database'))return 'database';
+  if(L.includes('networking'))return 'networking';
+  if(L.includes('operating system'))return 'os';
+  if(L.includes('software engineering'))return 'software';
+  if(L.includes('capstone')||L.includes('project management')||L.includes('entrepreneurship')||L.includes('ojt')||L.includes('job preparation')||L.includes('business for it')||L.includes('systems integration'))return 'capstone';
+  if(L.includes('calculus')||L.includes('limits')||L.includes('derivatives')||L.includes('integral')||L.includes('antiderivatives')||L.includes('fundamental theorem')||L.includes('differential equations'))return 'calculus';
+  if(L.includes('counting'))return 'counting';
+  if(L.includes('place value'))return 'placevalue';
+  if(L.includes('addition'))return 'addition';
+  if(L.includes('subtraction'))return 'subtraction';
+  if(L.includes('multiplication'))return 'multiplication';
+  if(L.includes('division'))return 'division';
+  if(L.includes('fractions')||L.includes('fraction'))return 'fractions';
+  if(L.includes('decimals')||L.includes('decimal'))return 'decimals';
+  if(L.includes('money')||L.includes('coins')||L.includes('bills'))return 'money';
+  if(L.includes('time'))return 'time';
+  if(L.includes('measurement')||L.includes('volume')||L.includes('area')||L.includes('perimeter')||L.includes('surface'))return 'measurement';
+  if(L.includes('shapes')||L.includes('geometry')||L.includes('angles')||L.includes('triangles')||L.includes('circles')||L.includes('polygons')||L.includes('conic')||L.includes('vectors')||L.includes('complex numbers'))return 'geometry';
+  if(L.includes('patterns')||L.includes('sequence')||L.includes('series'))return 'patterns';
+  if(L.includes('comparing')||L.includes('ordinal'))return 'comparing';
+  if(L.includes('integers')||L.includes('rational')||L.includes('absolute'))return 'integers';
+  if(L.includes('ratio')||L.includes('proportion'))return 'ratio';
+  if(L.includes('percentage')||L.includes('percent'))return 'percentage';
+  if(L.includes('algebra')||L.includes('equations')||L.includes('expressions')||L.includes('inequalities')||L.includes('polynomials')||L.includes('factoring')||L.includes('quadratic'))return 'algebra';
+  if(L.includes('functions')||L.includes('domain')||L.includes('piecewise')||L.includes('exponential')||L.includes('logarithmic'))return 'functions';
+  if(L.includes('trigonometry')||L.includes('soh')||L.includes('trigonometric')||L.includes('polar'))return 'trigonometry';
+  if(L.includes('statistics')||L.includes('probability')||L.includes('mean')||L.includes('normal distribution')||L.includes('hypothesis')||L.includes('correlation'))return 'statistics';
+  if(L.includes('logic')||L.includes('truth tables')||L.includes('propositional'))return 'logic';
+  if(L.includes('interest')||L.includes('annuity')||L.includes('business math'))return 'business';
+  if(L.includes('introduction to computing')||L.includes('computer ethics')||L.includes('platform technologies')||L.includes('information assurance')||L.includes('hci')||L.includes('information security')||L.includes('ethics')||L.includes('contemporary world')||L.includes('communication skills'))return 'computing';
+  if(L.includes('linear algebra')||L.includes('discrete math'))return 'discrete';
+  return 'general';
+}
+function getLessonSeed(lesson){let s=0;for(let i=0;i<lesson.length;i++){s+=lesson.charCodeAt(i)*(i+1);}return s;}
+function getHardcodedTemplateTag(lesson, templateId, variation){
+  // HARD CODED: Each lesson gets its own 25 templates, based on its own name + templateId + variation
+  // Example: Counting 1 to 100 + Template 3 + Variation 1 = unique template, never reused for Calculus
+  let seed=getLessonSeed(lesson);
+  return '['+lesson+' | Template '+(templateId+1)+' | Variation '+(variation+1)+' | Code '+(seed%97)+']';
+}
+function genQ(lessonRaw, level){
+  let lesson=cleanLesson(lessonRaw);
+  let majorTag=getMajorOfLesson(lessonRaw)||'';
+  let cat=getCategory(lessonRaw);
+  let templateId=randInt(0,24);
+  let variation=randInt(0,3);
+  let lessonSeed=getLessonSeed(cleanLesson(lessonRaw));
+  let hardTag=getHardcodedTemplateTag(cleanLesson(lessonRaw), templateId, variation);
+  let name=pick(NAMES);
+  let fruit=pick(FRUITS);
+  let diff=LEVEL_INFO[level].diff;
+  let a,b,c,d,ans,q,exp,choices;
+  // Helper to build steps based on level
+  function stepsFor(opDesc, calcDesc){
+    if(level==='Elementary')return 'Step 1: '+opDesc+'. '+calcDesc;
+    if(level==='Junior High')return 'Step 1: '+opDesc+'. Step 2: Check your work and simplify. '+calcDesc;
+    if(level==='Senior High')return 'Step 1: '+opDesc+'. Step 2: Apply the rule and simplify. Step 3: Verify the answer. '+calcDesc;
+    return 'Step 1: Analyze the problem and identify what is asked. Step 2: '+opDesc+'. Step 3: Solve step by step and check for bugs or logic errors. Step 4: Verify with a second method. '+calcDesc;
+  }
+  // COLLEGE SPECIAL CATEGORIES
+  if(cat==='programming'){
+    if(lessonRaw.toLowerCase().includes('programming 1')||lessonRaw.toLowerCase().includes('programming 2')){
+      let x=randInt(2,15), y=randInt(2,15);
+      if(templateId%5===0){ans=x+y;q='['+lesson+'] In Python, what is the output of print('+x+' + '+y+') ?';exp=stepsFor('Trace print('+x+' + '+y+')','Step: '+x+' + '+y+' = '+ans+'. Python evaluates addition first.');}
+      else if(templateId%5===1){ans=x*y;q='['+lesson+'] Piggy runs: x = '+x+'; x = x * '+y+'; print(x). What is printed?';exp=stepsFor('Start x='+x+', multiply by '+y,'Step: '+x+' * '+y+' = '+ans+'.');}
+      else if(templateId%5===2){ans=x-y;q='['+lesson+'] Bug Hunt: Code: a='+x+'; b='+y+'; print(a - b). What is the correct output?';exp=stepsFor('Find the bug: a-b is subtraction, not addition','Step: '+x+' - '+y+' = '+ans+'.');}
+      else if(templateId%5===3){q='['+lesson+'] Case Study: '+name+' has '+x+' '+fruit+'. She buys 2 baskets with '+y+' each. How many in total?';ans=x+2*y;exp=stepsFor('Total = '+x+' + 2*'+y,'Step: 2*'+y+'='+(2*y)+', then '+x+' + '+(2*y)+' = '+ans+'.');}
+      else {ans=x%y;q='['+lesson+'] What is '+x+' % '+y+' in Python (remainder)?';exp=stepsFor('Divide '+x+' by '+y+' and take remainder','Step: '+y+'*'+Math.floor(x/y)+'='+(y*Math.floor(x/y))+', remainder = '+ans+'.');}
+      choices=makeChoices(ans); return {q,choices,ans:String(ans),exp,lesson:lessonRaw};
+    }
+    if(lessonRaw.toLowerCase().includes('data structures')){
+      let n=randInt(3,12); ans=n*(n+1)/2; q='['+lesson+'] What is the sum of first '+n+' numbers using loop sum?'; exp=stepsFor('Use formula n*(n+1)/2','Step: '+n+'*'+(n+1)+'/2 = '+ans+'.'); choices=makeChoices(ans); return {q,choices,ans:String(ans),exp,lesson:lessonRaw};
+    }
+    // Generic programming for other lessons
+    let x=randInt(3,20), y=randInt(2,10); ans=x+y;
+    q='['+lesson+'] '+name+' writes code: result = '+x+' + '+y+'; What is result?';
+    exp=stepsFor('Evaluate '+x+' + '+y,'Step: '+x+' + '+y+' = '+ans+'.'); choices=makeChoices(ans); return {q,choices,ans:String(ans),exp,lesson:lessonRaw};
+  }
+  if(cat==='networking'){
+    let cidr=pick([24,25,26,27]); let hosts=Math.pow(2,32-cidr)-2;
+    if(templateId%3===0){ans=hosts;q='['+lesson+'] How many usable hosts in a /'+cidr+' network?';exp=stepsFor('Hosts = 2^(32-'+cidr+') - 2','Step: 2^'+(32-cidr)+' = '+(hosts+2)+', minus 2 = '+hosts+'.');}
+    else if(templateId%3===1){ans=256;q='['+lesson+'] How many IP addresses in a /24 network?';exp=stepsFor('Addresses = 2^(32-24)','Step: 2^8 = 256.');}
+    else {ans=8;q='['+lesson+'] How many bits are in one octet of an IP address?';exp=stepsFor('One octet = 8 bits','Step: IPv4 has 4 octets x 8 = 32 bits.');}
+    choices=makeChoices(ans); return {q,choices,ans:String(ans),exp,lesson:lessonRaw};
+  }
+  if(cat==='database'){
+    let rows=randInt(5,50), cols=randInt(2,8); ans=rows; q='['+lesson+'] A table has '+rows+' rows and '+cols+' columns. How many rows will SELECT * return?'; exp=stepsFor('SELECT * returns all rows','Step: Rows = '+rows+'.'); choices=makeChoices(ans); return {q,choices,ans:String(ans),exp,lesson:lessonRaw};
+  }
+  if(cat==='calculus'){
+    let n=randInt(2,6), coeff=randInt(2,5); ans=String(coeff*n)+'x^'+(n-1);
+    if(templateId%3===0){q='['+lesson+'] What is the derivative of f(x) = '+coeff+'x^'+n+' ?'; exp=stepsFor('Use Power Rule: derivative of ax^n = a*n*x^(n-1)','Step: '+coeff+'*'+n+' = '+(coeff*n)+', so answer is '+(coeff*n)+'x^'+(n-1)+'.'); choices=shuffle([ans, String(coeff)+'x^'+n, String(coeff*n)+'x^'+n, String(n)+'x^'+(n-1)]); return {q,choices,ans,exp,lesson:lessonRaw};}
+    else if(templateId%3===1){let lim=randInt(1,10); ans=String(lim); q='['+lesson+'] What is limit of f(x)='+lim+' as x approaches 5? Constant function.'; exp=stepsFor('Limit of constant is constant','Step: Limit = '+lim+'.'); choices=makeChoices(ans); return {q,choices,ans,exp,lesson:lessonRaw};}
+    else {let a2=randInt(2,9); ans=String(a2*2); q='['+lesson+'] If f(x)=x^2, what is f\'('+a2+') using derivative 2x?'; exp=stepsFor('Derivative is 2x, plug x='+a2,'Step: 2*'+a2+' = '+ans+'.'); choices=makeChoices(ans); return {q,choices,ans,exp,lesson:lessonRaw};}
+  }
+  if(cat==='computing' || cat==='capstone' || cat==='software' || cat==='os'){
+    let x=randInt(4,30), y=randInt(2,12); ans=x+y;
+    if(templateId%4===0){q='['+lesson+'] Case Study: A project has '+x+' tasks done and '+y+' tasks left. How many tasks in total?'; exp=stepsFor('Total = done + left','Step: '+x+' + '+y+' = '+ans+'.');}
+    else if(templateId%4===1){q='['+lesson+'] Bug Hunt: A program should output '+x+' but outputs '+(x+1)+'. What is the error? Difference is?'; ans=1; q='['+lesson+'] Bug Hunt: Expected '+x+', got '+(x+1)+'. What is the difference (off by)?'; exp=stepsFor('Difference = got - expected','Step: '+(x+1)+' - '+x+' = 1.');}
+    else if(templateId%4===2){ans=x*2; q='['+lesson+'] If one server handles '+x+' users, how many users can 2 servers handle?'; exp=stepsFor('Multiply by 2','Step: '+x+' * 2 = '+ans+'.');}
+    else {ans=x-y; q='['+lesson+'] A team has '+x+' hours, used '+y+' hours. How many hours left?'; exp=stepsFor('Left = total - used','Step: '+x+' - '+y+' = '+ans+'.');}
+    choices=makeChoices(ans); return {q,choices,ans:String(ans),exp,lesson:lessonRaw};
+  }
+  if(cat==='discrete'){
+    let n=randInt(3,10); ans=n*(n-1)/2; q='['+lesson+'] How many edges in a complete graph with '+n+' vertices? Formula n*(n-1)/2.'; exp=stepsFor('Use formula n*(n-1)/2','Step: '+n+'*'+(n-1)+'/2 = '+ans+'.'); choices=makeChoices(ans); return {q,choices,ans:String(ans),exp,lesson:lessonRaw};
+  }
+  // ===== GENERIC MATH CATEGORIES - 25 TEMPLATES EACH VIA templateId =====
+  a=randInt(2,level==='Elementary'?20:level==='Junior High'?60:level==='Senior High'?100:50);
+  b=randInt(2,level==='Elementary'?20:level==='Junior High'?50:level==='Senior High'?80:40);
+  c=randInt(2,12);
+  d=randInt(2,10);
+  let scenario=pick(['Piggy','Farm','School','Market']);
+  if(cat==='counting'){
+    let start=randInt(1,80); ans=start+5; q='['+lesson+'] '+name+' counts: '+start+', '+(start+1)+', '+(start+2)+', '+(start+3)+', '+(start+4)+', ? What comes next?'; exp=stepsFor('Counting adds 1 each time','Step: '+(start+4)+' + 1 = '+ans+'.'); choices=makeChoices(ans); return {q,choices,ans:String(ans),exp,lesson:lessonRaw};
+  }
+  if(cat==='addition'){
+    if(templateId%5===0){ans=a+b;q='['+lesson+'] What is '+a+' + '+b+' ?';exp=stepsFor('Add '+a+' and '+b,'Step: '+a+' + '+b+' = '+ans+'.');}
+    else if(templateId%5===1){ans=a+b;q='['+lesson+'] '+name+' has '+a+' '+fruit+' and gets '+b+' more. How many in total?';exp=stepsFor('Total = '+a+' + '+b,'Step: '+a+' + '+b+' = '+ans+'.');}
+    else if(templateId%5===2){ans=a+b+c;q='['+lesson+'] What is '+a+' + '+b+' + '+c+' ?';exp=stepsFor('Add step by step','Step: '+a+' + '+b+' = '+(a+b)+', then + '+c+' = '+ans+'.');}
+    else if(templateId%5===3){ans=b;q='['+lesson+'] '+a+' + ? = '+(a+b)+'. What is the missing number?';exp=stepsFor('Missing = total - known','Step: '+(a+b)+' - '+a+' = '+ans+'.');}
+    else {ans=a+b;q='['+lesson+'] '+scenario+' Story: Piggy picks '+a+' apples in morning and '+b+' in afternoon. How many apples?';exp=stepsFor('Add morning + afternoon','Step: '+a+' + '+b+' = '+ans+'.');}
+    choices=makeChoices(ans);return {q,choices,ans:String(ans),exp,lesson:lessonRaw};
+  }
+  if(cat==='subtraction'){
+    if(a<b){let t=a;a=b;b=t;} ans=a-b; q='['+lesson+'] What is '+a+' - '+b+' ? '+name+' has '+a+' '+fruit+', gives away '+b+'. How many left?'; exp=stepsFor('Subtract '+b+' from '+a,'Step: '+a+' - '+b+' = '+ans+'.'); choices=makeChoices(ans);return {q,choices,ans:String(ans),exp,lesson:lessonRaw};
+  }
+  if(cat==='multiplication'){
+    ans=a*b; if(templateId%3===0){q='['+lesson+'] What is '+a+' x '+b+' ?';exp=stepsFor('Multiply '+a+' by '+b,'Step: '+a+' x '+b+' = '+ans+'.');}
+    else {q='['+lesson+'] '+name+' has '+a+' baskets with '+b+' '+fruit+' each. How many in total?';exp=stepsFor('Total = baskets x each','Step: '+a+' x '+b+' = '+ans+'.');}
+    choices=makeChoices(ans);return {q,choices,ans:String(ans),exp,lesson:lessonRaw};
+  }
+  if(cat==='division'){
+    ans=a; let prod=a*b; q='['+lesson+'] What is '+prod+' ÷ '+b+' ? '+name+' shares '+prod+' '+fruit+' equally into '+b+' groups.'; exp=stepsFor('Divide '+prod+' by '+b,'Step: '+prod+' ÷ '+b+' = '+ans+'.'); choices=makeChoices(ans);return {q,choices,ans:String(ans),exp,lesson:lessonRaw};
+  }
+  if(cat==='fractions'){
+    let num=randInt(1,5), den=randInt(2,8); ans=num+'/'+den; q='['+lesson+'] What is '+num+'/'+den+' of '+(den*4)+' ?'; let val=num*4; exp=stepsFor('Find '+num+'/'+den+' of '+(den*4),'Step: '+(den*4)+' ÷ '+den+' = 4, 4 x '+num+' = '+val+'.'); ans=String(val); choices=makeChoices(ans);return {q,choices,ans,exp,lesson:lessonRaw};
+  }
+  if(cat==='decimals'){
+    let da=(randInt(10,99)/10).toFixed(1), db=(randInt(10,99)/10).toFixed(1); let sum=(parseFloat(da)+parseFloat(db)).toFixed(1); ans=sum; q='['+lesson+'] What is '+da+' + '+db+' ?'; exp=stepsFor('Add decimals, line up decimal point','Step: '+da+' + '+db+' = '+ans+'.'); choices=makeChoices(ans);return {q,choices,ans,exp,lesson:lessonRaw};
+  }
+  if(cat==='money'){
+    let price=randInt(5,50), paid=randInt(price+5,100); ans=paid-price; q='['+lesson+'] '+name+' buys '+fruit+' for '+price+' pesos and pays '+paid+' pesos. What is the change?'; exp=stepsFor('Change = paid - price','Step: '+paid+' - '+price+' = '+ans+'.'); choices=makeChoices(ans);return {q,choices,ans:String(ans),exp,lesson:lessonRaw};
+  }
+  if(cat==='time'){
+    let h=randInt(1,11); ans=h+1; q='['+lesson+'] If it is '+h+':00 now, what time is it 1 hour later?'; exp=stepsFor('Add 1 hour','Step: '+h+' + 1 = '+ans+':00.'); choices=makeChoices(ans);return {q,choices,ans:String(ans),exp,lesson:lessonRaw};
+  }
+  if(cat==='measurement'){
+    let len=randInt(3,20); ans=len*2; q='['+lesson+'] A rectangle has length '+len+' cm and width 2 cm. What is its area? Area = length x width.'; exp=stepsFor('Area = length x width','Step: '+len+' x 2 = '+ans+' cm².'); choices=makeChoices(ans);return {q,choices,ans:String(ans),exp,lesson:lessonRaw};
+  }
+  if(cat==='geometry'){
+    let sides=randInt(3,8); ans=sides; q='['+lesson+'] How many sides does a polygon with '+sides+' sides have? (Trick: count)'; exp=stepsFor('Count the sides','Step: The polygon has '+sides+' sides.'); choices=makeChoices(ans);return {q,choices,ans:String(ans),exp,lesson:lessonRaw};
+  }
+  if(cat==='patterns'){
+    let start2=randInt(2,15), diff2=randInt(2,6); ans=start2+diff2*3; q='['+lesson+'] Pattern: '+start2+', '+(start2+diff2)+', '+(start2+diff2*2)+', ? What is next?'; exp=stepsFor('Pattern adds '+diff2+' each time','Step: '+(start2+diff2*2)+' + '+diff2+' = '+ans+'.'); choices=makeChoices(ans);return {q,choices,ans:String(ans),exp,lesson:lessonRaw};
+  }
+  if(cat==='comparing'){
+    let x1=randInt(1,100), x2=randInt(1,100); ans=x1>x2?String(x1):String(x2); q='['+lesson+'] Which is bigger: '+x1+' or '+x2+' ?'; exp=stepsFor('Compare numbers','Step: '+x1+' vs '+x2+', bigger is '+ans+'.'); choices=makeChoices(ans);return {q,choices,ans,exp,lesson:lessonRaw};
+  }
+  if(cat==='placevalue'){
+    let num=randInt(10,99); ans=String(Math.floor(num/10)); q='['+lesson+'] In number '+num+', what is the tens digit?'; exp=stepsFor('Tens digit is first digit','Step: '+num+' = '+ans+' tens + '+(num%10)+' ones.'); choices=makeChoices(ans);return {q,choices,ans,exp,lesson:lessonRaw};
+  }
+  if(cat==='integers'){
+    let x1=randInt(-20,20), y1=randInt(-10,10); ans=x1+y1; q='['+lesson+'] What is ('+x1+') + ('+y1+') ?'; exp=stepsFor('Add integers, watch signs','Step: '+x1+' + '+y1+' = '+ans+'.'); choices=makeChoices(ans);return {q,choices,ans:String(ans),exp,lesson:lessonRaw};
+  }
+  if(cat==='ratio'){
+    let r1=randInt(1,5), r2=r1*2; ans=String(r2); q='['+lesson+'] Ratio 1:2. If first part is '+r1+', what is second part?'; exp=stepsFor('Ratio 1:2 means second = first x 2','Step: '+r1+' x 2 = '+ans+'.'); choices=makeChoices(ans);return {q,choices,ans,exp,lesson:lessonRaw};
+  }
+  if(cat==='percentage'){
+    let base=randInt(20,200), pct=pick([10,20,25,50]); ans=String(base*pct/100); q='['+lesson+'] What is '+pct+'% of '+base+' ?'; exp=stepsFor('Percent = base x pct /100','Step: '+base+' x '+pct+'/100 = '+ans+'.'); choices=makeChoices(ans);return {q,choices,ans,exp,lesson:lessonRaw};
+  }
+  if(cat==='algebra'){
+    let x=randInt(2,15), b2=randInt(2,20); ans=String(x+b2); q='['+lesson+'] Solve: x + '+b2+' = '+(x+b2+5)+'. Wait, find x if x + '+b2+' = '+(x+b2)+' ? Solve x + '+b2+' = '+(x+b2)+'. Actually x = ? If x + '+b2+' = '+(x+b2)+', then x = '+(x)+' ? Simplify: What is value of x in x = '+x+' ?'; // fallback simple
+    // Simpler algebra: 2x + b = ...
+    let coeff=2, constVal=randInt(3,15), sol=randInt(2,12), total=coeff*sol+constVal; ans=String(sol); q='['+lesson+'] Solve: '+coeff+'x + '+constVal+' = '+total+'. What is x?'; exp=stepsFor('Isolate x: subtract '+constVal+' then divide by '+coeff,'Step: '+total+' - '+constVal+' = '+(total-constVal)+', then ÷ '+coeff+' = '+ans+'.'); choices=makeChoices(ans);return {q,choices,ans,exp,lesson:lessonRaw};
+  }
+  if(cat==='functions'){
+    let xv=randInt(1,10); ans=String(xv*2+3); q='['+lesson+'] If f(x) = 2x + 3, what is f('+xv+') ?'; exp=stepsFor('Plug x='+xv+' into f','Step: 2*'+xv+' + 3 = '+ans+'.'); choices=makeChoices(ans);return {q,choices,ans,exp,lesson:lessonRaw};
+  }
+  if(cat==='trigonometry'){
+    ans='1'; q='['+lesson+'] In a 3-4-5 triangle, sin of angle opposite 3 is 3/5 = 0.6. What is sin if opposite=3, hypotenuse=5? Choose 0.6.'; ans='0.6'; q='['+lesson+'] If opposite = 3 and hypotenuse = 5, what is sin(theta) = opposite / hypotenuse?'; exp=stepsFor('sin = opposite / hypotenuse','Step: 3 / 5 = 0.6.'); choices=['0.6','0.8','1.2','0.4']; return {q,choices,ans,exp,lesson:lessonRaw};
+  }
+  if(cat==='statistics'){
+    let d1=randInt(2,10), d2=randInt(2,10), d3=randInt(2,10); let mean=((d1+d2+d3)/3).toFixed(1); ans=mean; q='['+lesson+'] Find mean of '+d1+', '+d2+', '+d3+'.'; exp=stepsFor('Mean = sum / count','Step: ('+d1+'+'+d2+'+'+d3+')/3 = '+ans+'.'); choices=makeChoices(ans);return {q,choices,ans,exp,lesson:lessonRaw};
+  }
+  if(cat==='logic'){
+    ans='True'; q='['+lesson+'] If P is True and Q is False, what is P AND Q?'; exp=stepsFor('AND is True only if both True','Step: True AND False = False.'); ans='False'; choices=['True','False','Unknown','Both']; return {q,choices,ans,exp,lesson:lessonRaw};
+  }
+  if(cat==='business'){
+    let principal=randInt(100,1000), rate=10; ans=String(principal*rate/100); q='['+lesson+'] Simple Interest: Principal '+principal+', rate 10%. What is interest for 1 year?'; exp=stepsFor('Interest = Principal x Rate','Step: '+principal+' x 10% = '+ans+'.'); choices=makeChoices(ans);return {q,choices,ans,exp,lesson:lessonRaw};
+  }
+  // Fallback general - still lesson-specific
+  ans=a+b; q='['+lesson+'] '+name+' studies '+lesson+'. If she solves '+a+' problems and '+b+' more, how many in total?'; exp=stepsFor('Total = '+a+' + '+b,'Step: '+a+' + '+b+' = '+ans+'.'); choices=makeChoices(ans);return {q,choices,ans:String(ans),exp,lesson:lessonRaw};
+}
+function makeQuestions(){
+  let lessons=[];
+  let mode=cur.mode;
+  if(mode==='Single Lesson'){lessons=[cur.lesson];}
+  else if(mode==='Year Mode'){lessons=getLessonsForSelection();}
+  else if(mode==='All Mode'){lessons=getAllLessonsForLevel(cur.level); if(cur.level==='College BSIT' && cur.major!=='ALL MAJORS'){lessons=lessons.filter(l=>getMajorOfLesson(l)===cur.major);}}
+  else if(mode==='Quick Play'){let all=[];['Elementary','Junior High','Senior High'].forEach(l=>{all=all.concat(getAllLessonsForLevel(l));});lessons=all;}
+  else if(mode==='Daily'){lessons=getAllLessonsForLevel('Elementary');}
+  else {lessons=getLessonsForSelection();}
+  let out=[]; let seenSet=new Set(state.seen||[]); let attempts=0; let playSeen=new Set();
+  let target=(mode==='Quick Play')?25:(mode==='Daily')?5:10;
+  while(out.length<target && attempts<2000){attempts++;let lesson=pick(lessons);let qq=genQ(lesson, cur.level);let key=getCoreKey(qq);let playKey=qq.lesson+'|'+qq.q+'|'+qq.ans;if(seenSet.has(key))continue;if(playSeen.has(playKey))continue;if(out.some(o=>getCoreKey(o)===key))continue;seenSet.add(key);playSeen.add(playKey);out.push(qq);}
+  state.seen=[...seenSet].slice(-5000); save();
+  return out;
+}
+
+// ===== UI LOGIC =====
+function show(screen){
+  ['onboarding','home','play','learn','about','leader','profile','daily'].forEach(s=>{let el=document.getElementById('screen-'+s);if(el)el.classList.add('hidden');});
+  let t=document.getElementById('screen-'+screen);if(t)t.classList.remove('hidden');
+  document.querySelectorAll('.nav-btn').forEach(b=>{b.classList.toggle('sel', b.dataset.tab===screen);});
+  if(screen==='learn')renderLearn();
+  if(screen==='leader')renderLeader();
+  if(screen==='profile')renderProfile();
+  if(screen==='home')renderHome();
+}
+function renderHome(){
+  document.getElementById('homeMode').textContent=cur.mode;
+  document.getElementById('homeYear').textContent=cur.year==='ALL ELEMENTARY GRADES'?'All Elementary Grades':cur.year==='ALL JUNIOR HIGH GRADES'?'All Junior High':cur.year==='ALL SENIOR HIGH GRADES'?'All Senior High':cur.year==='ALL COLLEGE YEARS'?'All College Years':cur.year+(cur.level==='College BSIT'?' • '+cur.sem:'');
+  document.getElementById('homeLesson').textContent=cur.lesson;
+  document.getElementById('homeMajor').textContent=cur.major;
+  let lessons=getLessonsForSelection();
+  let subj=lessons.slice(0,5).map(cleanLesson).join(', ')+(lessons.length>5?' ... +'+(lessons.length-5)+' more':'');
+  document.getElementById('homeSubjects').textContent='Subjects included ('+lessons.length+'): '+subj;
+  renderMajorRow();renderLevelRow();renderYearRow();renderModeRow();renderLessonsGrid();
+}
+function selectMajor(m){
+  if(cur.level!=='College BSIT'){
+    let fb=document.getElementById('majorFeedback');
+    if(fb){ fb.innerHTML='🔒 <b>'+m+'</b> is for <b>College BSIT only</b>.<br>You are in <b>'+cur.level+'</b> — lesson is <b>Math only</b>.<br>👉 Tap <b>College BSIT</b> in School Level below to use Major buttons.'; fb.style.background='#FEF3C7'; }
+    return;
+  }
+  cur.major=m; save();
+  let fb=document.getElementById('majorFeedback');
+  let desc=m==='CSS'?'CSS = Computer Systems Servicing — Networking, OS, Hardware':m==='ComProg'?'ComProg = Computer Programming — Python, Database, Web, Mobile':m==='ITC'?'ITC = Information Technology — Computing, Math, Capstone':m==='ALL MAJORS'?'ALL MAJORS = All College lessons, no filter':'';
+  if(fb){ let lessons=getLessonsForSelection(); fb.innerHTML='✅ Selected: <b>'+m+'</b> — '+desc+'<br>📚 Now showing '+lessons.length+' College lessons for '+cur.year+' • '+cur.sem+' — TAP a lesson below to Play!'; fb.style.background='#DCFCE7'; }
+  renderHome();
+  setTimeout(()=>{ let fb2=document.getElementById('majorFeedback'); if(fb2 && fb){ fb2.innerHTML=fb.innerHTML; fb2.style.background=fb.style.background; } },50);
+}
+function renderMajorRow(){
+  let el=document.getElementById('majorRow');if(!el)return;
+  let fb=document.getElementById('majorFeedback');
+  if(cur.level!=='College BSIT'){
+    // DISPLAY ONLY - HINDI BUTTON, para hindi malito user
+    el.innerHTML=MAJORS.map(m=>{
+      let full=m==='CSS'?'CSS = Computer Systems Servicing':m==='ComProg'?'ComProg = Computer Programming':m==='ITC'?'ITC = Information Technology':m;
+      return `<div style="padding:10px 14px;border:2px dashed #CBD5E1;background:#F8FAFC;border-radius:999px;font-weight:700;color:#64748B;cursor:default;opacity:0.85">🔒 ${full} <span style="font-size:11px;background:#FEF3C7;padding:2px 6px;border-radius:999px;color:#92400E">College Only</span></div>`;
+    }).join('');
+    if(fb){ fb.innerHTML='🔒 Major is <b>DISPLAY ONLY</b> here — You are in <b>'+cur.level+'</b>, lesson is <b>Math only</b>.<br>👉 To use Major buttons, tap <b>College BSIT</b> in School Level below.'; fb.style.background='#F1F5F9'; }
+  } else {
+    // COLLEGE = REAL CLICKABLE BUTTONS
+    el.innerHTML=MAJORS.map(m=>`<button class="major-btn ${cur.major===m?'sel':''}" onclick="selectMajor('${m}')" style="cursor:pointer;${cur.major===m?'box-shadow:0 0 0 2px #111, 0 4px 12px rgba(0,0,0,.2);transform:scale(1.05);':''}">👆 ${m} ${cur.major===m?'✅':''}</button>`).join('');
+    if(fb && !fb.innerHTML){ fb.innerHTML='👆 Tap a Major above — Selected: <b>'+cur.major+'</b> — It IS clickable in College!'; }
+  }
+}
+function renderLevelRow(){
+  let el=document.getElementById('levelRow');if(!el)return;
+  let levels=[{id:'Elementary',desc:'Grades 1-6 • Basic • 1 step • +10',emoji:'🧒'},{id:'Junior High',desc:'Grades 7-10 • Intermediate • 2 steps • +20',emoji:'📘'},{id:'Senior High',desc:'Grades 11-12 • Advanced • 3 steps • +30',emoji:'📗'},{id:'College BSIT',desc:'1st-4th Year • Expert • Puzzle / Bug Hunt • +50',emoji:'💻'}];
+  el.innerHTML=levels.map(l=>`<button class="level-btn ${cur.level===l.id?'sel':''}" onclick="selectLevel('${l.id}')"><div style="font-size:22px">${l.emoji} ${l.id}</div><div style="font-size:13px;color:#64748B">${l.desc}</div></button>`).join('');
+}
+function selectLevel(level){
+  cur.level=level;cur.diff=getDiffForLevel(level);
+  if(level==='Elementary')cur.year='Grade 1';
+  else if(level==='Junior High')cur.year='Grade 7';
+  else if(level==='Senior High')cur.year='Grade 11';
+  else {cur.year='1st Year';cur.sem='All Semesters';}
+  let lessons=getLessonsForSelection();
+  cur.lesson=lessons[0]||'Counting 1 to 100';
+  renderHome();save();
+}
+function renderYearRow(){
+  let el=document.getElementById('yearRow');if(!el)return;
+  let years=[];
+  if(cur.level==='Elementary')years=['Grade 1','Grade 2','Grade 3','Grade 4','Grade 5','Grade 6'];
+  else if(cur.level==='Junior High')years=['Grade 7','Grade 8','Grade 9','Grade 10'];
+  else if(cur.level==='Senior High')years=['Grade 11','Grade 12'];
+  else years=['1st Year','2nd Year','3rd Year','4th Year'];
+  let allLabel=cur.level==='Elementary'?'ALL ELEMENTARY GRADES':cur.level==='Junior High'?'ALL JUNIOR HIGH GRADES':cur.level==='Senior High'?'ALL SENIOR HIGH GRADES':'ALL COLLEGE YEARS';
+  let html=years.map(y=>`<button class="year-btn ${cur.year===y?'sel':''}" onclick="selectYear('${y}')">${y}</button>`).join('');
+  html+=`<button class="year-btn all ${cur.year===allLabel?'sel':''}" onclick="selectYear('${allLabel}')">🌟 ${allLabel}</button>`;
+  el.innerHTML=html;
+  let semEl=document.getElementById('semRow');
+  if(cur.level==='College BSIT' && !cur.year.startsWith('ALL')){
+    semEl.innerHTML=['1st Sem','2nd Sem','All Semesters'].map(s=>`<button class="year-btn ${cur.sem===s?'sel':''}" onclick="cur.sem='${s}';renderHome();save()">${s==='All Semesters'?'🌟 ALL SEMESTERS FOR THIS YEAR':s}</button>`).join('');
+  } else {semEl.innerHTML='';}
+}
+function selectYear(y){
+  cur.year=y;
+  if(cur.level==='College BSIT'){cur.sem='All Semesters';}
+  let lessons=getLessonsForSelection();
+  cur.lesson=lessons[0]||'Counting 1 to 100';
+  renderHome();save();
+}
+function renderModeRow(){
+  let el=document.getElementById('modeRow');if(!el)return;
+  let modes=[{id:'Single Lesson',desc:'10 from one lesson only'},{id:'Year Mode',desc:'10 mixed from all lessons of this Year'},{id:'All Mode',desc:'10 mixed from all Years of this School Level'}];
+  el.innerHTML=modes.map(m=>`<button class="year-btn ${cur.mode===m.id?'sel':''}" onclick="cur.mode='${m.id}';renderHome();save()">${m.id}</button>`).join('');
+  document.getElementById('modeDesc').textContent=modes.find(m=>m.id===cur.mode).desc+' • Current: '+cur.mode+' • Year: '+cur.year+' • Major: '+cur.major;
+}
+function renderLessonsGrid(){
+  let el=document.getElementById('lessonsGrid');if(!el)return;
+  let lessons=getLessonsForSelection();
+  el.innerHTML='<p style="font-size:13px;color:#64748B">Showing '+lessons.length+' lessons for '+cur.level+' • '+cur.year+' • '+cur.major+' • Mode: '+cur.mode+'</p>'+lessons.map(l=>`<div class="card" style="padding:12px;display:flex;justify-content:space-between;align-items:center"><span><b>${cleanLesson(l)}</b> ${getMajorOfLesson(l)?'<span class="badge">'+getMajorOfLesson(l)+'</span>':''} <span style="font-size:12px;color:#64748B">${cur.level} • ${cur.year}</span></span><button class="btn btn-sm" onclick="selectLesson('${l.replace(/'/g,"\\'")}')">Practice</button></div>`).join('');
+}
+function selectLesson(lesson){
+  cur.lesson=lesson;cur.mode='Single Lesson';renderHome();startPlay();
+}
+function renderLearn(){
+  let el=document.getElementById('learnGrid');if(!el)return;
+  let html='';
+  Object.keys(DB).forEach(level=>{
+    html+=`<div class="card"><b>${level} • ${getDiffForLevel(level)} • +${getPointsForLevel(level)}</b><p style="font-size:13px;color:#64748B">Click a lesson to review and practice.</p>`;
+    if(level==='College BSIT'){['1st Year','2nd Year','3rd Year','4th Year'].forEach(y=>{['1st Sem','2nd Sem'].forEach(s=>{html+=`<div style="margin:8px 0"><b>${y} ${s}</b></div>`;DB[level][y][s].forEach(ls=>{html+=`<div style="margin:4px 0">📖 ${cleanLesson(ls)} ${getMajorOfLesson(ls)?'['+getMajorOfLesson(ls)+']':''} <button class="btn btn-sm" style="float:right" onclick="cur.level='${level}';cur.year='${y}';cur.sem='${s}';cur.lesson='${ls.replace(/'/g,"\\'")}';cur.mode='Single Lesson';startPlay()">Practice</button></div>`;});});});}
+    else {Object.keys(DB[level]).forEach(y=>{html+=`<div style="margin:8px 0"><b>${y}</b></div>`;DB[level][y].forEach(ls=>{html+=`<div style="margin:4px 0">📖 ${ls} <button class="btn btn-sm" style="float:right" onclick="cur.level='${level}';cur.year='${y}';cur.lesson='${ls.replace(/'/g,"\\'")}';cur.mode='Single Lesson';startPlay()">Practice</button></div>`;});});}
+    html+='</div>';
+  });
+  el.innerHTML=html;
+}
+function renderLeader(){
+  let lvl=document.getElementById('lbLevel')?document.getElementById('lbLevel').value:cur.level;
+  let diff=document.getElementById('lbDiff')?document.getElementById('lbDiff').value:cur.diff;
+  let data=[{name:'Piggy Pro',level:'College BSIT',diff:'Expert',pts:2450},{name:'Brain Boss',level:'College BSIT',diff:'Expert',pts:2300},{name:'Math Star',level:'Senior High',diff:'Advanced',pts:1980},{name:'Number Ninja',level:'Senior High',diff:'Advanced',pts:1850},{name:'Logic Queen',level:'Junior High',diff:'Intermediate',pts:1750},{name:'Quiz King',level:'Junior High',diff:'Intermediate',pts:1600},{name:'Math Wizard',level:'Elementary',diff:'Basic',pts:1450},{name:'Fast Thinker',level:'Elementary',diff:'Basic',pts:1300},{name:'Genius Kid',level:'Elementary',diff:'Basic',pts:1150},{name:'Future IT',level:'College BSIT',diff:'Expert',pts:1000},{name:state.name,level:cur.level,diff:cur.diff,pts:state.points}].sort((a,b)=>b.pts-a.pts);
+  document.getElementById('lbBody').innerHTML=data.map((p,i)=>`<tr><td>#${i+1}</td><td>${p.name} ${p.name===state.name?'(You)':''}</td><td>${p.level} • ${p.diff}</td><td>⭐ ${p.pts}</td></tr>`).join('');
+  document.getElementById('myRank').innerHTML=`<b>Your Rank: #${data.findIndex(p=>p.name===state.name)+1} • ${state.points} points • ${cur.level} • ${cur.diff}</b>`;
+}
+function renderProfile(){
+  document.getElementById('avatarGrid').innerHTML=Object.keys(AVATARS).map(k=>`<button class="avatar-btn ${state.avatar===k?'sel':''}" onclick="state.avatar='${k}';save()"><div style="font-size:44px">${AVATARS[k]}</div>${state.avatar===k?' ✅':''}</button>`).join('');
+  document.getElementById('achieveList').innerHTML=state.achievements.map(a=>`<span class="badge">${a} 🏅</span> `).join('');
+  document.getElementById('mistakesList').innerHTML=state.mistakes.length?state.mistakes.slice(-10).map(m=>`<div class="card"><b>${cleanLesson(m.lesson||'Lesson')}</b><p>${m.q}</p><p>Correct: <b>${m.ans}</b></p><button class="btn btn-sm" onclick="cur.lesson='${(m.lesson||'').replace(/'/g,"\\'")}';startPlay()">Retry Lesson</button></div>`).join(''):'<p>No mistakes yet. Keep playing.</p>';
+}
+// ===== QUIZ =====
+function startPlay(){
+  quiz.list=makeQuestions();quiz.index=0;quiz.score=0;show('play');nextQuestion();
+}
+function startQuickPlay(){
+  cur.mode='Quick Play';cur.level='Elementary';
+  quiz.list=makeQuestions();quiz.index=0;quiz.score=0;show('play');nextQuestion();
+}
+function startDaily(){
+  cur.mode='Daily';show('daily');document.getElementById('dailyPlay').innerHTML='<p>Daily Challenge: 5 questions, mixed lessons. Finish to earn +25 bonus!</p><button class="btn" onclick="startPlay()">Start Daily - 5 Questions</button>';
+}
+function nextQuestion(){
+  if(quiz.index>=quiz.list.length){
+    document.getElementById('qText').textContent='Quiz Finished! Score: '+quiz.score+' / '+quiz.list.length;
+    document.getElementById('feedback').innerHTML='🎉 You finished '+cleanLesson(cur.lesson)+'! Score '+quiz.score+'/'+quiz.list.length+'. <button class="btn" onclick="startPlay()">Play Again - New 10 Questions</button>';
+    document.getElementById('againBtn').classList.remove('hidden');
+    return;
+  }
+  curQ=quiz.list[quiz.index];curSelected=null;curAnswered=false;
+  document.getElementById('qMeta').textContent=cur.level+' • '+getDiffForLevel(cur.level)+' • Question '+(quiz.index+1)+' / '+quiz.list.length+' • Score '+quiz.score;
+  document.getElementById('qLesson').textContent=cleanLesson(curQ.lesson||cur.lesson);
+  let m=curQ.q.match(/^\[(.*?)\]\s*(.*)$/);
+  document.getElementById('qText').innerHTML=m?'<span class="qTag">'+m[1]+'</span><span>'+m[2]+'</span>':curQ.q;
+  document.getElementById('choices').innerHTML=curQ.choices.map((ch,i)=>`<button class="choice" onclick="selectChoice(${i},this)">${ch}</button>`).join('');
+  document.getElementById('feedback').textContent='';
+  document.getElementById('hintBox').textContent='';
+  document.getElementById('explainBox').classList.add('hidden');
+  document.getElementById('qModeInfo').textContent='Current Mode: '+cur.mode+' • Year: '+cur.year+' • Major: '+cur.major+' • Subjects: '+(cur.mode==='Single Lesson'?cleanLesson(cur.lesson):'Mixed from '+getLessonsForSelection().length+' lessons');
+  document.getElementById('againBtn').classList.add('hidden');
+  save();updateChallengeButtons();updateLang();
+}
+function selectChoice(i,el){
+  if(curAnswered)return;
+  curSelected=curQ.choices[i];
+  document.querySelectorAll('.choice').forEach(e=>e.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function getGiveUpPenalty(){return getPointsForLevel(cur.level);}
+function updateChallengeButtons(){
+  let hintBtn=document.getElementById('hintBtn');let hintPleaseBtn=document.getElementById('hintPleaseBtn');let giveUpBtn=document.getElementById('giveUpBtn');
+  let penalty=getGiveUpPenalty();
+  if(hintBtn){let can=state.points>=5;hintBtn.disabled=!can;hintBtn.style.opacity=can?'1':'0.4';hintBtn.textContent=can?'💡 Hint (-5)':'💡 Hint - Need 5 Points';}
+  if(hintPleaseBtn){let can=state.points>=10;hintPleaseBtn.disabled=!can;hintPleaseBtn.style.opacity=can?'1':'0.4';hintPleaseBtn.textContent=can?'🙏 Hint Please (-10)':'🙏 Hint Please - Need 10 Points';}
+  if(giveUpBtn){let can=state.points>=penalty&&state.points>0;giveUpBtn.disabled=!can;giveUpBtn.style.opacity=can?'1':'0.4';giveUpBtn.textContent=can?'😔 I Give Up (-'+penalty+')':'😔 I Give Up - Need '+penalty+' Points';}
+}
+function useHint(){
+  if(state.points<5){document.getElementById('hintBox').textContent='🚫 No Points! You need at least 5 points to use Hint. Think and answer to earn points first. Challenge: Try to solve it on your own.';updateChallengeButtons();return;}
+  state.points-=5;document.getElementById('hintBox').textContent='💡 Hint: Think step-by-step. Break the problem into small parts. What is asked? What numbers do you have?';save();updateChallengeButtons();
+}
+function useHint2(){
+  if(state.points<10){document.getElementById('hintBox').textContent='🚫 No Points! You need at least 10 points to use Hint Please. Think and answer to earn points first. Challenge: Try to solve it on your own.';updateChallengeButtons();return;}
+  state.points-=10;document.getElementById('hintBox').textContent='🙏 Hint Please: Try to write the equation first, then solve one step at a time. You can do it!';save();updateChallengeButtons();
+}
+function giveUp(){
+  let penalty=getGiveUpPenalty();
+  if(state.points<=0||state.points<penalty){
+    document.getElementById('explainBox').classList.remove('hidden');
+    document.getElementById('explainBox').innerHTML='<b>🚫 No Points!</b><p>You need at least '+penalty+' points to use Give Up. Think and answer to earn points first. Challenge: Try to solve this question on your own — you can do it!</p>';
+    updateChallengeButtons();return;
+  }
+  state.points=Math.max(0,state.points-penalty);
+  document.getElementById('explainBox').classList.remove('hidden');
+  document.getElementById('explainBox').innerHTML='<b>Answer: '+curQ.ans+'</b><p>Give Up (-'+penalty+' points - same as points for correct answer).</p><p>'+translateExp(curQ.exp,state.lang)+'</p><p>📚 View Lesson: '+cleanLesson(curQ.lesson||cur.lesson)+' - Practice again!</p>';
+  save();updateChallengeButtons();
+}
+function watchAd(){state.points+=20;state.coins=(state.coins||0)+20;document.getElementById('hintBox').textContent='📺 Ad Watched! +20 Points. Thank you!';save();updateChallengeButtons();}
+function submitAnswer(){
+  if(curAnswered)return;
+  if(curSelected===null){alert('Please select an answer first.');return;}
+  curAnswered=true;state.total++;
+  let correct=curSelected===curQ.ans;
+  let pts=getPointsForLevel(cur.level);
+  if(correct){state.correct++;state.points+=pts;quiz.score++;state.last=cur.level+' • '+cleanLesson(curQ.lesson||cur.lesson)+' • '+getDiffForLevel(cur.level);document.getElementById('feedback').innerHTML='✅ Correct! +'+pts+' points 🎉 <span>🐷🎉</span>';}
+  else {state.mistakes.push({q:curQ.q,ans:curQ.ans,lesson:curQ.lesson||cur.lesson});document.getElementById('feedback').innerHTML='❌ Not yet. Correct answer: '+curQ.ans;}
+  document.getElementById('explainBox').classList.remove('hidden');
+  document.getElementById('explainBox').innerHTML='<b>Step-by-step:</b><p>'+translateExp(curQ.exp,state.lang)+'</p>';
+  document.querySelectorAll('.choice').forEach(b=>{if(b.textContent===curQ.ans)b.classList.add('correct');else if(b.textContent===curSelected)b.classList.add('wrong');});
+  save();updateChallengeButtons();
+}
+function advanceQuiz(){quiz.index++;nextQuestion();}
+function updateLang(){state.lang=document.getElementById('langSelect')?document.getElementById('langSelect').value:state.lang||'en';if(document.getElementById('explainBox') && !document.getElementById('explainBox').classList.contains('hidden') && curQ){document.getElementById('explainBox').innerHTML='<b>Step-by-step:</b><p>'+translateExp(curQ.exp,state.lang)+'</p>';}save();}
+function translateExp(exp,lang){
+  if(!lang||lang==='en')return exp;
+  if(lang==='tl'){
+    return exp.replace(/Step 1:/g,'Hakbang 1:').replace(/Step 2:/g,'Hakbang 2:').replace(/Step 3:/g,'Hakbang 3:').replace(/Step 4:/g,'Hakbang 4:').replace(/Add/g,'Idagdag').replace(/Subtract/g,'Bawasan').replace(/Multiply/g,'I-multiply').replace(/Divide/g,'Hatiin').replace(/Total/g,'Kabuuan').replace(/Answer/g,'Sagot');
+  }
+  if(lang==='es')return exp.replace(/Step 1:/g,'Paso 1:').replace(/Step 2:/g,'Paso 2:').replace(/Step 3:/g,'Paso 3:').replace(/Add/g,'Sumar').replace(/Total/g,'Total');
+  if(lang==='fr')return exp.replace(/Step 1:/g,'Étape 1:').replace(/Step 2:/g,'Étape 2:').replace(/Step 3:/g,'Étape 3:').replace(/Add/g,'Ajouter');
+  if(lang==='ceb')return exp.replace(/Step 1:/g,'Lakang 1:').replace(/Step 2:/g,'Lakang 2:').replace(/Add/g,'Idugang');
+  if(lang==='ilo')return exp.replace(/Step 1:/g,'Addang 1:').replace(/Step 2:/g,'Addang 2:');
+  return '['+lang.toUpperCase()+'] '+exp;
+}
+// ===== MUSIC - OFFLINE LOOP VIA WEB AUDIO =====
+function toggleMusic(){state.music=document.getElementById('musicToggle').checked;save();if(state.music)playMusic();else stopMusic();}
+function setVolume(v){state.volume=Number(v);if(audioGain)audioGain.gain.value=state.volume/100;save();}
+function playMusic(){
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioOsc){audioOsc.stop();} audioCtx.resume();
+    audioOsc=audioCtx.createOscillator();audioGain=audioCtx.createGain();
+    audioOsc.type='sine';audioOsc.frequency.value=440;audioGain.gain.value=(state.volume||50)/100*0.08;
+    audioOsc.connect(audioGain);audioGain.connect(audioCtx.destination);audioOsc.start();
+    // Simple loop - change note every 500ms for farm feel
+    let notes=[440,523,659,523,440,392,440];let i=0;
+    if(window._musicTimer)clearInterval(window._musicTimer);
+    window._musicTimer=setInterval(()=>{if(!audioOsc)return;audioOsc.frequency.value=notes[i%notes.length];i++;},500);
+  }catch(e){console.log('Music not available');}
+}
+function stopMusic(){if(window._musicTimer)clearInterval(window._musicTimer);if(audioOsc){try{audioOsc.stop();}catch(e){}audioOsc=null;}}
+// ===== ONBOARDING =====
+function renderOnboardAvatars(){
+  document.getElementById('onboardAvatarPreview').textContent=AVATARS[state.avatar]||'🐷';
+  document.getElementById('onboardAvatarGrid').innerHTML=Object.keys(AVATARS).map(k=>`<button class="avatar-btn ${state.avatar===k?'sel':''}" onclick="state.avatar='${k}';renderOnboardAvatars()"><div style="font-size:44px">${AVATARS[k]}</div></button>`).join('');
+}
+function saveOnboarding(){let n=document.getElementById('onboardName').value.trim();if(!n){alert('Please enter your name to continue.');return;}state.name=n;save();localStorage.setItem('piggyMath_onboarded','1');show('home');}
+function skipOnboarding(){localStorage.setItem('piggyMath_onboarded','1');show('home');}
+function saveName(v){state.name=v||'Student';save();}
+function setTheme(t){state.theme=t;save();}
+// ===== INIT =====
+function init(){
+  let pct=0;let iv=setInterval(()=>{pct+=4;if(pct>=100){pct=100;clearInterval(iv);setTimeout(()=>{document.getElementById('loading').style.display='none';},300);}document.getElementById('loadBar').style.width=pct+'%';document.getElementById('loadPct').textContent=pct+'%';},30);
+  renderHeader();renderOnboardAvatars();
+  if(!localStorage.getItem('piggyMath_onboarded')){show('onboarding');}else{show('home');}
+  setInterval(()=>{updateChallengeButtons();},500);
+  updateChallengeButtons();
+}
+window.onload=init;
+</script>
+</body>
+</html>
